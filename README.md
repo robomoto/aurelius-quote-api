@@ -1,20 +1,44 @@
-# aurelius-quote-api
-Did you ever want a random quote of Marcus Aurelius? Well...here's an API that will give you that!
+# Aurelius Quote API
 
-This is a Node.js app built on express with Mongoose for connecting to a MongoDB database.
-At it's earliest iteration, it a RESTFUL API with full CRUD support, but once it's all done, the options to create, update, and destroy entries in the database will be commented out.
-Also, the default route will return a random quote, rather than an index of all 496 quotes.  
+Free JSON API for Marcus Aurelius quotes from the Meditations. Runs on Cloudflare Workers — zero cost, sub-50ms edge responses.
 
-Usage:
-<path_to>/api/quote/
+## API
 
-Returns something like: 
-{"_id":"605843c554849c0f25832ea6",
-"notes":[],
-"quotation":"Constantly and, if it be possible, on the occasion of every impression on the soul, apply to it the principles of Physic, of Ethic, and of Dialectic. ",
-"author":"Marcus Aurelius",
-"reference":"Meditations: Book 8",
-"language":"english",
-"original_language":"greek",
-"translator":"George Long",
-"__v":0}
+| Method | Path | Description |
+|--------|------|-------------|
+| `GET` | `/api/quote` | Random quote. Optional `?author=` filter |
+| `GET` | `/api/quotes` | All quotes. Optional `?author=`, `?source=`, `?section=` filters |
+| `GET` | `/api/quote/:id` | Quote by ID (1–497) |
+| `GET` | `/` | Landing page with docs |
+
+### Response shape
+
+```json
+// Single quote
+{ "quote": { "id": 1, "text": "...", "author": "Marcus Aurelius", ... } }
+
+// List
+{ "quotes": [ ... ], "count": 42 }
+```
+
+All responses include CORS headers (`Access-Control-Allow-Origin: *`).
+
+## Development
+
+```bash
+npm install
+npm run dev
+# → http://localhost:8787
+```
+
+## Deploy
+
+```bash
+npm run deploy
+```
+
+Requires [Wrangler](https://developers.cloudflare.com/workers/wrangler/) and a Cloudflare account.
+
+## Data
+
+497 quotes from the Meditations (Books 1–12), George Long translation. Stored as a static JSON bundle — no database needed.

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aurelius Quote API</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>Aurelius Quote API</h1>
+    <p class="subtitle">Free API for Marcus Aurelius quotes from the Meditations. No auth required.</p>
+
+    <section>
+      <h2>Endpoints</h2>
+      <table>
+        <thead>
+          <tr><th>Method</th><th>Path</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>GET</code></td><td><code>/api/quote</code></td><td>Random quote. Optional <code>?author=</code> filter</td></tr>
+          <tr><td><code>GET</code></td><td><code>/api/quotes</code></td><td>All quotes. Optional <code>?author=</code>, <code>?source=</code>, <code>?section=</code></td></tr>
+          <tr><td><code>GET</code></td><td><code>/api/quote/:id</code></td><td>Quote by ID (1&ndash;497)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Example Response</h2>
+      <pre><code>{
+  "quote": {
+    "id": 42,
+    "text": "The happiness of your life depends upon the quality of your thoughts.",
+    "author": "Marcus Aurelius",
+    "source": "Meditations",
+    "section": "Book 4",
+    "language": "en",
+    "originalLanguage": "el",
+    "translator": "George Long"
+  }
+}</code></pre>
+    </section>
+
+    <section>
+      <h2>Try It</h2>
+      <button id="fetch-btn">Get a Random Quote</button>
+      <blockquote id="quote-display" hidden>
+        <p id="quote-text"></p>
+        <footer id="quote-meta"></footer>
+      </blockquote>
+    </section>
+  </main>
+
+  <script>
+    const btn = document.getElementById('fetch-btn');
+    const display = document.getElementById('quote-display');
+    const text = document.getElementById('quote-text');
+    const meta = document.getElementById('quote-meta');
+
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      btn.textContent = 'Loading\u2026';
+      try {
+        const res = await fetch('/api/quote');
+        const data = await res.json();
+        text.textContent = data.quote.text;
+        meta.textContent = `\u2014 ${data.quote.author}, ${data.quote.source}, ${data.quote.section}`;
+        display.hidden = false;
+      } catch (err) {
+        text.textContent = 'Failed to fetch quote.';
+        meta.textContent = '';
+        display.hidden = false;
+      }
+      btn.disabled = false;
+      btn.textContent = 'Get a Random Quote';
+    });
+  </script>
+</body>
+</html>

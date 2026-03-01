@@ -1,17 +1,12 @@
 {
-  "name": "quote_api",
-  "version": "1.0.0",
-  "description": "A JSON API for returning quotes from a MongoDB database",
-  "main": "index.js",
+  "name": "aurelius-quote-api",
+  "version": "2.0.0",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node index.js"
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
   },
-  "author": "Chris Douglass",
-  "license": "ISC",
-  "dependencies": {
-    "dotenv": "^8.2.0",
-    "express": "^4.17.1",
-    "mongoose": "^5.12.1"
+  "devDependencies": {
+    "wrangler": "^3"
   }
 }
